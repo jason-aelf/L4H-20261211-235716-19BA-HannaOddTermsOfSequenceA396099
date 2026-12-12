@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The OEIS series starts in degree one. Its constant coefficient belongs to the series data, while the parity conclusion starts at index one.",
+      "clause": "integer-series",
+      "conclusion": "The parity conclusion concerns a coefficient of this same series A at the index quantified later in the target.",
+      "definitions": "The manuscript identifies A as a formal power series over the integers. Lean gives A the type PowerSeries ℤ.",
+      "dependencies": "The first Formula paragraph of OEIS A396099 specifies the generating sum. The Lean type of A comes from Mathlib formal power series.",
+      "hypotheses": "The opening sentence introduces the series whose constant coefficient and defining equation are specified in the next clauses.",
+      "nonvacuity": "The upstream generating_equation establishes that an integer power series of this type satisfies both target hypotheses.",
+      "quantifiers": "The Lean binder ranges over every integer formal power series satisfying the following two hypotheses. The OEIS generating series is the unique such series.",
+      "scope_and_credit": "The integer series is the generating function in Paul D. Hanna’s OEIS entry. TrureTuring’s construction supplies the canonical formal series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient is fixed at degree zero. The conjectured oddness begins at degree one and includes degree two.",
+      "clause": "zero-constant",
+      "conclusion": "This hypothesis gives the constant term needed to interpret the substitution equation that determines the coefficients covered by the conclusion.",
+      "definitions": "Evaluation at zero for a formal power series means its constant coefficient, written PowerSeries.constantCoeff A in Lean.",
+      "dependencies": "The OEIS expansion supplies the zero constant coefficient. In the adapter, the same hypothesis supplies HasSubst for substitution into A.",
+      "hypotheses": "The first sentence of the assumptions gives the coefficient ring and the zero constant term. The zero constant term also follows directly from the source expansion beginning at degree one.",
+      "nonvacuity": "The first component of the upstream generating_equation theorem is the zero constant coefficient of the constructed integer series.",
+      "quantifiers": "For each series A bound by the preceding line, the zero constant coefficient is a hypothesis before the index is introduced.",
+      "scope_and_credit": "The zero constant term records a property of Hanna’s generating series. The fixed formal proof uses that property to identify the series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both iterates have zero constant coefficient, consistent with the origin of the series. The equation determines a series whose first two coefficients are within the parity claim.",
+      "clause": "iterate-product",
+      "conclusion": "The equation fixes the series appearing in the oddness claim, by the upstream existence and uniqueness results.",
+      "definitions": "The second iterate substitutes A into A. The third substitutes A into that second iterate. The two resulting series are multiplied and added to the indeterminate.",
+      "dependencies": "Formula Two A of OEIS A396099 provides the equation. The fixed iterate definition starts at the indeterminate and substitutes the series into the preceding iterate at each step.",
+      "hypotheses": "Lean takes the same defining equality as the second hypothesis, with formal substitution for each iterate and series multiplication for their product.",
+      "nonvacuity": "The fixed generating_equation theorem exhibits a series satisfying this equality, and generating_unique identifies every zero-constant solution with it.",
+      "quantifiers": "The defining equation is an equality of whole formal series for the bound A. It applies before any coefficient index is selected.",
+      "scope_and_credit": "The functional equation is Hanna’s original definition for the entry. TrureTuring’s existence and uniqueness declarations justify the adapter’s identification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first included index is one, and index two is also included. The constant coefficient at index zero lies outside the terms of the OEIS sequence.",
+      "clause": "positive-natural-index",
+      "conclusion": "For each such n, the entire coefficient at index n is required to be odd as an integer.",
+      "definitions": "The first number in the OEIS Offset is one, so the phrase all terms ranges over coefficients of degree one and higher.",
+      "dependencies": "The Offset and the lower limit of the generating sum fix the same starting index. The fixed all_odd theorem uses exactly the bound one less than or equal to n.",
+      "hypotheses": "The inequality for n is the sole index restriction. The zero constant term and equation constrain the series before n is bound.",
+      "nonvacuity": "The indices one and two satisfy the bound, and the series supplied by generating_equation makes the statement apply to those indices.",
+      "quantifiers": "For each series satisfying the two hypotheses, Lean quantifies over every natural n with one less than or equal to n, exactly the positive indices of the sequence.",
+      "scope_and_credit": "The positive-index range belongs to the first conjecture. Hanna’s separately stated period-four conjecture begins at index three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The upstream all_odd proof covers both indices one and two directly and uses the separately proved period-four pattern for larger indices.",
+      "clause": "odd-integer-coefficient",
+      "conclusion": "The Lean proposition asserts oddness in the positive direction, matching the first Comments sentence that all terms are odd.",
+      "definitions": "The OEIS coefficient extraction at degree n is PowerSeries.coeff n A in Lean. Odd asserts the ordinary oddness of this integer.",
+      "dependencies": "The fixed all_odd statement supplies the coefficient parity. The proof adapter identifies A by generating_unique and unfolds generatingSeries to read the coefficient as a n.",
+      "hypotheses": "The coefficient is taken from the series determined by Hanna’s equation and its zero constant term. No further congruence hypothesis appears in Lean.",
+      "nonvacuity": "The fixed canonical series exists, and its coefficients are the integer sequence a by construction. Thus the parity claim has the intended series as an instance.",
+      "quantifiers": "The final predicate applies at every bound positive index of every series satisfying the two preceding hypotheses.",
+      "scope_and_credit": "Paul D. Hanna posed full oddness in the first comment. TrureTuring’s fixed all_odd declaration gives a proof across the same positive index range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "514fdc2a48eae9acf9ece65b881502d0736f303c2ecdcc3dfa4b058aaeb547f1",
+  "repository": "lean4human/L4H-20261211-235716-19BA-HannaOddTermsOfSequenceA396099",
+  "reviewer_operation": "site-review-POCqL2Z9Pop1YJZV8jegpt408CsJlii4byIFbx09jA8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first OEIS Comments conjecture is accounted for in full by the five anchors for the integer generating series, its zero constant coefficient, its defining iterate product, the positive natural index, and the oddness of its integer coefficient. The Name, Offset and opening Formula paragraph together with Formula Two A fix the meaning of all terms. The canonical series exists and is unique by the fixed TrureTuring declarations. The other Comments conjectures have independent original formulations and their own source coordinates.",
+  "source_digest": "db8b251ce7a70693b54b2ae42c46ff0acf637599aaad08107d3bf85ccb159a09",
+  "target_id": "proposition"
+}

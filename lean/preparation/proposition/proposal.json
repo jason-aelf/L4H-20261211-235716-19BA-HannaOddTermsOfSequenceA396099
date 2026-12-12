@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n$ be the integer formal power series defined by",
+      "id": "integer-series",
+      "lean_fragment": "  ∀ A : PowerSeries ℤ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The defining equation is in $\\mathbb{Z}[[x]]$ and $A(0)=0$. The two factors on the right are the second and third compositional iterates of $A$, multiplied as formal power series.",
+      "id": "zero-constant",
+      "lean_fragment": "    PowerSeries.constantCoeff A = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA(x)=x+A(A(x))\\,A(A(A(x))).\n$$",
+      "id": "iterate-product",
+      "lean_fragment": "    A = PowerSeries.X + A.subst A * PowerSeries.subst (A.subst A) A →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Paul D. Hanna conjectured that for every natural number $n\\ge 1$, the coefficient $a(n)=[x^n]A(x)$ is odd.",
+      "id": "positive-natural-index",
+      "lean_fragment": "    ∀ n : ℕ, 1 ≤ n → Odd (PowerSeries.coeff n A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Paul D. Hanna conjectured that for every natural number $n\\ge 1$, the coefficient $a(n)=[x^n]A(x)$ is odd.",
+      "id": "odd-integer-coefficient",
+      "lean_fragment": "    ∀ n : ℕ, 1 ≤ n → Odd (PowerSeries.coeff n A)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-85f8f02c9ecdd0e854176d48cda8eef43927eaa8",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the full positive-index conjecture for an integer formal power series with zero constant coefficient satisfying Hanna’s equation. The existence and uniqueness declarations identify that series with the generating series for the sequence.",
+      "credit": "Paul D. Hanna posed the conjecture in the first comment of the OEIS entry, dated June 2, 2026. TrureTuring proved oddness at every positive index, using the period-four coefficient congruence above index two and treating the first two indices separately.",
+      "motivation": "The generating equation defines an integer sequence by multiplying the second and third compositional iterates of its series. Hanna asked whether every coefficient from index one onward has odd parity.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n$ be the integer formal power series defined by\n$$\nA(x)=x+A(A(x))\\,A(A(A(x))).\n$$\n\nPaul D. Hanna conjectured that for every natural number $n\\ge 1$, the coefficient $a(n)=[x^n]A(x)$ is odd.",
+      "title": "Hanna’s oddness conjecture for OEIS A396099"
+    },
+    "zh": {
+      "contribution": "Lean 目标把原猜想写成一个命题，量化满足定义方程且常数项为零的整系数形式幂级数，要求每个正下标的系数都是奇数。既有的存在性与唯一性定理把该级数与条目的生成级数对应起来。",
+      "credit": "Paul D. Hanna 在署期为 2026 年 6 月 2 日的整数数列在线百科全书条目中，把全项为奇数列为评论栏第一条猜想。TrureTuring 用周期四同余处理大于二的下标，并单独处理前两项，从而证明全部正下标项均为奇数。",
+      "motivation": "这个整数数列由形式幂级数的复合方程给出，方程将该级数的二重复合与三重复合相乘。Hanna 提问，从第一项起的每一项是否都是奇数。",
+      "statement": "设整系数形式幂级数 $A(x)=\\sum_{n\\ge 1}a(n)x^n$ 由下式定义。\n$$\nA(x)=x+A(A(x))\\,A(A(A(x))).\n$$\n\nPaul D. Hanna 猜想，对每个满足 $n\\ge 1$ 的自然数 $n$，系数 $a(n)=[x^n]A(x)$ 都是奇数。",
+      "title": "Hanna 关于 OEIS A396099 各项为奇数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-235716-19BA-HannaOddTermsOfSequenceA396099",
+  "review_scope": {
+    "boundary_cases": "Index zero is the constant coefficient and falls outside the conjecture. Indices one and two are included. Hanna’s sequence data list both as one, and the fixed formal proof covers both.",
+    "correspondence": {
+      "conclusion": "For each natural index at least one, the corresponding integer coefficient of the same series is odd.",
+      "correspondence": "The Lean target universally binds the series, takes its zero constant coefficient and defining equality as hypotheses, and then universally binds the positive index. The fixed existence and uniqueness results identify this formulation with the single OEIS generating series.",
+      "definitions": "The generating function is an integer formal power series. Its degree-n coefficient is the nth sequence term. The two factors are the second and third compositional iterates of that series.",
+      "hypotheses": "The series has constant coefficient zero because the generating sum starts at degree one. It satisfies the equality of series in Formula Two A, where the product is ordinary formal series multiplication.",
+      "reviewer": "site-review-POCqL2Z9Pop1YJZV8jegpt408CsJlii4byIFbx09jA8",
+      "scope": "The target is the first Comments conjecture in full. The three subsequent Comments conjectures have separate source statements. The period-four result contributes to the proof of oddness above index two, and the proof covers both initial indices separately.",
+      "source_statement": "The first Comments conjecture in Paul D. Hanna’s OEIS A396099 asks whether all terms are odd. The offset, the opening Formula paragraph, and Formula Two A supply the starting index and the defining series."
+    },
+    "dependencies": "The hypotheses come from the offset and defining formula in the OEIS entry. The target uses Mathlib formal series substitution and integer oddness. The proof uses generating_unique for identification and all_odd for the coefficient at the bound index.",
+    "domains": "The series has integer coefficients, and the index is a natural number bounded below by one. Oddness is interpreted in the integers.",
+    "nonvacuity": "The fixed generating_equation theorem provides a zero-constant integer series that satisfies the equation. The fixed generating_unique theorem identifies every series satisfying the target hypotheses with that series.",
+    "preparer": "site-publication-85f8f02c9ecdd0e854176d48cda8eef43927eaa8",
+    "reviewer": "site-review-POCqL2Z9Pop1YJZV8jegpt408CsJlii4byIFbx09jA8",
+    "source_sha256": "db8b251ce7a70693b54b2ae42c46ff0acf637599aaad08107d3bf85ccb159a09",
+    "target_digest": "fd02befaf8761dcc3e29029c4799fd2c03e24d79169b427e7c1c3fb92e9af401"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "First conjecture in the Comments section of OEIS A396099.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the oddness conjecture. TrureTuring proved it for every positive index using the period-four coefficient pattern together with proofs of the first two cases.",
+    "revision": "85f8f02c9ecdd0e854176d48cda8eef43927eaa8",
+    "sha256": "db8b251ce7a70693b54b2ae42c46ff0acf637599aaad08107d3bf85ccb159a09"
+  },
+  "source_digest": "db8b251ce7a70693b54b2ae42c46ff0acf637599aaad08107d3bf85ccb159a09",
+  "sources": {
+    "README.md": {
+      "sha256": "db8b251ce7a70693b54b2ae42c46ff0acf637599aaad08107d3bf85ccb159a09"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ,\n    PowerSeries.constantCoeff A = 0 →\n    A = PowerSeries.X + A.subst A * PowerSeries.subst (A.subst A) A →\n    ∀ n : ℕ, 1 ≤ n → Odd (PowerSeries.coeff n A)\n",
+    "state": "preparing",
+    "target_digest": "fd02befaf8761dcc3e29029c4799fd2c03e24d79169b427e7c1c3fb92e9af401"
+  },
+  "target_id": "proposition"
+}
