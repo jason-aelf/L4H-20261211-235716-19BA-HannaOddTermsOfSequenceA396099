@@ -24,6 +24,30 @@
           "value": "它确定了由复合方程定义的整数数列每一项的奇偶性。"
         }
       },
+      "review": {
+        "boundary_cases": "Index zero is the constant coefficient and falls outside the conjecture. Indices one and two are included. Hanna’s sequence data list both as one, and the fixed formal proof covers both.",
+        "correspondence": {
+          "conclusion": "For each natural index at least one, the corresponding integer coefficient of the same series is odd.",
+          "correspondence": "The Lean target universally binds the series, takes its zero constant coefficient and defining equality as hypotheses, and then universally binds the positive index. The fixed existence and uniqueness results identify this formulation with the single OEIS generating series.",
+          "definitions": "The generating function is an integer formal power series. Its degree-n coefficient is the nth sequence term. The two factors are the second and third compositional iterates of that series.",
+          "hypotheses": "The series has constant coefficient zero because the generating sum starts at degree one. It satisfies the equality of series in Formula Two A, where the product is ordinary formal series multiplication.",
+          "reviewer": "site-review-POCqL2Z9Pop1YJZV8jegpt408CsJlii4byIFbx09jA8",
+          "scope": "The target is the first Comments conjecture in full. The three subsequent Comments conjectures have separate source statements. The period-four result contributes to the proof of oddness above index two, and the proof covers both initial indices separately.",
+          "source_statement": "The first Comments conjecture in Paul D. Hanna’s OEIS A396099 asks whether all terms are odd. The offset, the opening Formula paragraph, and Formula Two A supply the starting index and the defining series."
+        },
+        "dependencies": "The hypotheses come from the offset and defining formula in the OEIS entry. The target uses Mathlib formal series substitution and integer oddness. The proof uses generating_unique for identification and all_odd for the coefficient at the bound index.",
+        "domains": "The series has integer coefficients, and the index is a natural number bounded below by one. Oddness is interpreted in the integers.",
+        "evidence": {
+          "audit_sha256": "6a4ec51f01c12f8d6b071e770f7ba5e3edb417245ac98245f0a0218f972c2ee5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "514fdc2a48eae9acf9ece65b881502d0736f303c2ecdcc3dfa4b058aaeb547f1"
+        },
+        "nonvacuity": "The fixed generating_equation theorem provides a zero-constant integer series that satisfies the equation. The fixed generating_unique theorem identifies every series satisfying the target hypotheses with that series.",
+        "preparer": "site-publication-85f8f02c9ecdd0e854176d48cda8eef43927eaa8",
+        "reviewer": "site-review-POCqL2Z9Pop1YJZV8jegpt408CsJlii4byIFbx09jA8",
+        "source_sha256": "db8b251ce7a70693b54b2ae42c46ff0acf637599aaad08107d3bf85ccb159a09",
+        "target_digest": "fd02befaf8761dcc3e29029c4799fd2c03e24d79169b427e7c1c3fb92e9af401"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "85f8f02c9ecdd0e854176d48cda8eef43927eaa8",
         "sha256": "db8b251ce7a70693b54b2ae42c46ff0acf637599aaad08107d3bf85ccb159a09"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fd02befaf8761dcc3e29029c4799fd2c03e24d79169b427e7c1c3fb92e9af401"
     }
   }
